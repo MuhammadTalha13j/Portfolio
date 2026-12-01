@@ -1,0 +1,57 @@
+:root { color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: light; }
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.avatar {
+  min-width: 0;
+  width: 100%;
+  max-width: 320px;
+  justify-self: center;
+  text-align: center;
+}
+
+.avatar-frame {
+  width: clamp(164px, 54vw, 272px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface) url("assets/profile.jpg") center / cover no-repeat;
+}
+
+.avatar-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avatar-frame.has-video video { opacity: 1; }
+
+.avatar-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.avatar-frame.is-speaking {
+  box-shadow: 0 0 20px rgba(74, 222, 128, .28);
+  animation: avatar-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes avatar-glow {
+  to { box-shadow: 0 0 28px 4px rgba(74, 222, 128, .32); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-frame.is-speaking { animation: none; }
+}
